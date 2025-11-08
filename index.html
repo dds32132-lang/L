@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เครื่องคำนวณค่าความต้านทาน</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <span class="logo">⚡ คำนวณความต้านทาน</span>
+            <div class="mode-switch">
+                <button id="mode4band" class="mode-btn active">แบบ 4 แถบ</button>
+                <button id="mode5band" class="mode-btn">แบบ 5 แถบ</button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>เครื่องคำนวณค่าความต้านทาน</h1>
+        <div class="instructions">
+            <h3>วิธีการใช้งาน</h3>
+            <ol>
+                <li>เลือกสีแถบที่ 1 และ 2 เพื่อกำหนดตัวเลขนัยสำคัญ</li>
+                <li>เลือกสีตัวคูณเพื่อกำหนดจำนวนศูนย์</li>
+                <li>เลือกค่าความคลาดเคลื่อนเพื่อดูค่าความแม่นยำ</li>
+            </ol>
+        </div>
+        <div class="calculator">
+            <div class="band-selector">
+                <div class="band">
+                    <label>แถบสีที่ 1:</label>
+                    <select id="band1"></select>
+                </div>
+                <div class="band">
+                    <label>แถบสีที่ 2:</label>
+                    <select id="band2"></select>
+                </div>
+                <div class="band band3-container" style="display: none;">
+                    <label>แถบสีที่ 3:</label>
+                    <select id="band3"></select>
+                </div>
+                <div class="band">
+                    <label>ตัวคูณ:</label>
+                    <select id="multiplier"></select>
+                </div>
+                <div class="band">
+                    <label>ค่าความคลาดเคลื่อน:</label>
+                    <select id="tolerance"></select>
+                </div>
+            </div>
+            <div class="resistor">
+                <div class="wire left-wire"></div>
+                <div class="body">
+                    <div class="band-wrapper">
+                        <div id="bandColor1" class="band-color"></div>
+                        <div id="bandColor2" class="band-color"></div>
+                        <div id="bandColor3" class="band-color band3-color"></div>
+                        <div id="bandColor4" class="band-color multiplier-color"></div>
+                        <div id="bandColor5" class="band-color tolerance-color"></div>
+                    </div>
+                </div>
+                <div class="wire right-wire"></div>
+                <div class="resistor-hint">
+                    <small>* ภาพจำลองตัวต้านทานตามสีที่เลือก</small>
+                </div>
+            </div>
+            <div class="result">
+                <h2>ค่าความต้านทาน: <span id="resistanceValue">0 Ω ±0%</span></h2>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
